@@ -1,0 +1,10 @@
+# Vraies demandes de clients : ne jamais publier
+data/*
+!data/.gitkeep
+
+# Réglages personnels Claude Code
+.claude/settings.local.json
+
+# Fichiers système
+Thumbs.db
+desktop.ini
