@@ -31,9 +31,7 @@ Plain static HTML/CSS/JS served by a small PowerShell server. There is no Node.j
   - `POST /api/contact` takes JSON and validates it. On success it appends one row to `data/messages.csv` (UTF-8 BOM, `;`-separated, cells escaped against Excel formula injection). The hidden `website` field is a honeypot: when it is filled the server answers `ok` but saves nothing.
 - **Contact form contract**: field names `name, company, email, phone, service, message, consent, website`. Validation is duplicated in `public/js/main.js` (client) and `Save-Message` in `server.ps1` (server): name ≥ 2 chars, email regex, message ≥ 5 chars, consent required. Change both together. Max lengths are also mirrored in the `maxlength` attributes in `index.html` and the `Clean` calls in `server.ps1`.
 - **`public/index.html`**: single long page. Its sections are anchor targets (`#services`, `#approche`, `#secteurs`, `#difference`, `#equipe`, `#faq`, `#contact`). Icons come from an inline SVG sprite at the top of the body (`<symbol id="i-…">`, used via `<use href="#i-…"/>`); add new icons there. Photos are hot-linked from Unsplash.
-- **`public/js/main.js`** (loaded only by `index.html`): footer year, header shadow, mobile menu, scroll-spy on nav links, `.reveal` fade-in via IntersectionObserver (`data-delay="1..3"` staggers), form submit.
-- **`public/css/style.css`**: one stylesheet for all pages. Brand colours and tokens are in `:root`, taken from the logo. Breakpoints: 1080px (hamburger menu, 2-column grids), 920px (single-column hero/split), 640px (mobile). Elements with `.reveal` start invisible until JS adds `.is-visible`.
-- `confidentialite.html` and `404.html` are standalone pages. They reuse `style.css` but not `main.js`.
+- Elements with `.reveal` start invisible (CSS) until `public/js/main.js` adds `.is-visible`.
 
 ## Gotchas
 

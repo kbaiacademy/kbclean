@@ -1,6 +1,7 @@
 ---
 name: verify
 description: Comment lancer et vérifier le site KBClean (serveur PowerShell + captures Edge headless) sans toucher aux vrais messages.
+model: sonnet
 ---
 
 # Vérifier le site KBClean
@@ -21,8 +22,9 @@ Port 3099 pour ne pas entrer en conflit avec le serveur de l'utilisateur (3000).
 ## Captures d'écran (pas de Node ; Edge est installé)
 ```powershell
 $edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-& $edge --headless=new --disable-gpu --hide-scrollbars --force-prefers-reduced-motion "--user-data-dir=$t\edgeprof" --window-size=1400,9000 --virtual-time-budget=6000 "--screenshot=$t\full.png" http://localhost:3099/
+& $edge --headless=new --disable-gpu --hide-scrollbars --force-prefers-reduced-motion "--user-data-dir=$t\edgeprof" --window-size=1400,1200 --virtual-time-budget=6000 "--screenshot=$t\shot.png" http://localhost:3099/#section
 ```
+- Capturer seulement la zone utile (fenêtre 1400×1200 sur l'ancre de la section modifiée) plutôt que la page entière : les images géantes coûtent cher à lire. Lire une capture à la fois.
 - `--force-prefers-reduced-motion` est **indispensable** : sinon les sections `.reveal` restent invisibles (opacité 0) et une URL avec `#ancre` donne une capture toute blanche.
 - Largeur ≤ 1080 px → menu hamburger ; ≤ 640 px → mise en page mobile. Recadrer les grandes captures avec System.Drawing avant de les lire.
 
