@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kbclean",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      // "database_id" : à ajouter quand la base de production sera créée
+      "binding": "DB",
+      "database_name": "kbclean",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

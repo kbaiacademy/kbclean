@@ -8,3 +8,14 @@ data/*
 # Fichiers système
 Thumbs.db
 desktop.ini
+
+# Outils Cloudflare : dépendances, base D1 locale, secrets
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+
+# Configuration Codex : reste hors de GitHub
+.agents/
+.codex/
+AGENTS.md

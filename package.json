@@ -1,0 +1,10 @@
+{
+  "name": "kbclean-site",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler d1 migrations apply DB --local && wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.175.0"
+  }
+}
