@@ -12,7 +12,7 @@
   },
   "d1_databases": [
     {
-      // "database_id" : à ajouter quand la base de production sera créée
+      "database_id": "5149cbb8-0bae-46e1-b194-317dfd39d792",
       "binding": "DB",
       "database_name": "kbclean",
       "migrations_dir": "migrations"
